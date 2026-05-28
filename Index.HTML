@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Turnos QR</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f4f6f9;
+}
+
+.header{
+    background:#0d6efd;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+.container{
+    max-width:1400px;
+    margin:auto;
+    padding:20px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0px 0px 10px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+.card img{
+    width:180px;
+    margin:15px 0;
+}
+
+.contador{
+    font-size:50px;
+    font-weight:bold;
+    color:#0d6efd;
+    margin:20px 0;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#198754;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#157347;
+}
+
+.tabla-box{
+    margin-top:30px;
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0px 0px 10px rgba(0,0,0,0.1);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th{
+    background:#0d6efd;
+    color:white;
+    padding:12px;
+}
+
+table td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+    text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>Sistema de Turnos por Código QR</h1>
+    <p>Cada área tiene su propio QR y contador</p>
+</div>
+
+<div class="container">
+
+    <div class="grid">
+
+        <!-- LABORAL -->
+        <div class="card">
+
+            <h2>1. Laboral</h2>
+
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=LABORAL"
+            alt="QR Laboral">
+
+            <div class="contador" id="contadorLaboral">
+                LAB-0
+            </div>
+
+            <button onclick="registrarTurno('Laboral')">
+                Sacar Turno
+            </button>
+
+        </div>
+
+        <!-- CIVIL -->
+        <div class="card">
+
+            <h2>2. Civil</h2>
+
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=CIVIL"
+            alt="QR Civil">
+
+            <div class="contador" id="contadorCivil">
+                CIV-0
+            </div>
+
+            <button onclick="registrarTurno('Civil')">
+                Sacar Turno
+            </button>
+
+        </div>
+
+        <!-- PENAL -->
+        <div class="card">
+
+            <h2>3. Penal</h2>
+
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=PENAL"
+            alt="QR Penal">
+
+            <div class="contador" id="contadorPenal">
+                PEN-0
+            </div>
+
+            <button onclick="registrarTurno('Penal')">
+                Sacar Turno
+            </button>
+
+        </div>
+
+        <!-- CONSTITUCIONAL -->
+        <div class="card">
+
+            <h2>4. Constitucional / Público</h2>
+
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=CONSTITUCIONAL"
+            alt="QR Constitucional">
+
+            <div class="contador" id="contadorConstitucional">
+                CON-0
+            </div>
+
+            <button onclick="registrarTurno('Constitucional')">
+                Sacar Turno
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- TABLA -->
+    <div class="tabla-box">
+
+        <h2>Historial de Turnos</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Turno</th>
+                    <th>Área</th>
+                    <th>Hora</th>
+                </tr>
+            </thead>
+
+            <tbody id="tablaTurnos">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+
+let laboral = 0;
+let civil = 0;
+let penal = 0;
+let constitucional = 0;
+
+function registrarTurno(area){
+
+    let turno = "";
+
+    if(area === "Laboral"){
+
+        laboral++;
+        turno = "LAB-" + laboral;
+
+        document.getElementById("contadorLaboral").innerHTML = turno;
+    }
+
+    else if(area === "Civil"){
+
+        civil++;
+        turno = "CIV-" + civil;
+
+        document.getElementById("contadorCivil").innerHTML = turno;
+    }
+
+    else if(area === "Penal"){
+
+        penal++;
+        turno = "PEN-" + penal;
+
+        document.getElementById("contadorPenal").innerHTML = turno;
+    }
+
+    else{
+
+        constitucional++;
+        turno = "CON-" + constitucional;
+
+        document.getElementById("contadorConstitucional").innerHTML = turno;
+    }
+
+    let hora = new Date().toLocaleTimeString();
+
+    let fila = document.createElement("tr");
+
+    fila.innerHTML = `
+        <td>${turno}</td>
+        <td>${area}</td>
+        <td>${hora}</td>
+    `;
+
+    document.getElementById("tablaTurnos").appendChild(fila);
+
+    alert("Su turno es: " + turno);
+
+}
+
+</script>
+
+</body>
+</html> 
