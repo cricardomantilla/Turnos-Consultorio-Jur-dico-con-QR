@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Sistema de Turnos QR</title>
+<title>Turnos Consultorio Jurídico</title>
 
 <style>
 
@@ -21,27 +21,6 @@ body{
     color:white;
     text-align:center;
     padding:25px;
-}
-
-.qr-box{
-    text-align:center;
-    background:white;
-    margin:20px auto;
-    padding:20px;
-    max-width:400px;
-    border-radius:15px;
-    box-shadow:0px 0px 10px rgba(0,0,0,0.1);
-}
-
-.qr-box img{
-    width:250px;
-    margin-top:15px;
-}
-
-.qr-box p{
-    font-size:14px;
-    color:#555;
-    word-break:break-all;
 }
 
 .container{
@@ -123,49 +102,49 @@ button:hover{
     font-size:18px;
 }
 
+.url-box{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+    margin-bottom:20px;
+    font-size:15px;
+    box-shadow:0px 0px 10px rgba(0,0,0,0.1);
+}
+
 </style>
 
 </head>
 
 <body>
 
-<!-- ENCABEZADO -->
-
 <div class="header">
 
-    <h1>Sistema de Turnos</h1>
+    <h1>Consultorio Jurídico</h1>
 
     <p>
-        Escanea el código QR y registra tu turno
+        Sistema de Turnos
     </p>
 
 </div>
-
-<!-- CODIGO QR -->
-
-<div class="qr-box">
-
-    <h2>Escanea este Código QR</h2>
-
-    <img
-    src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://cricardomantilla.github.io/Turnos-Consultorio-Juridico-con-QR/"
-    alt="Código QR">
-
-    <p>
-        https://cricardomantilla.github.io/Turnos-Consultorio-Juridico-con-QR/
-    </p>
-
-</div>
-
-<!-- CONTENIDO -->
 
 <div class="container">
+
+    <div class="url-box">
+
+        Acceso desde celular:<br><br>
+
+        <strong>
+        https://cricardomantilla.github.io/Turnos-Consultorio-Juridico-con-QR/
+        </strong>
+
+    </div>
 
     <!-- FORMULARIO -->
 
     <div class="formulario">
 
-        <h2>Registro de Turno</h2>
+        <h2>Registrar Turno</h2>
 
         <input
         type="text"
@@ -302,8 +281,6 @@ function agendarTurno(){
     let turno = "";
     let lista = "";
 
-    // LABORAL
-
     if(zona === "Laboral"){
 
         laboral++;
@@ -316,8 +293,6 @@ function agendarTurno(){
 
         lista = "listaLaboral";
     }
-
-    // CIVIL
 
     else if(zona === "Civil"){
 
@@ -332,8 +307,6 @@ function agendarTurno(){
         lista = "listaCivil";
     }
 
-    // PENAL
-
     else if(zona === "Penal"){
 
         penal++;
@@ -346,8 +319,6 @@ function agendarTurno(){
 
         lista = "listaPenal";
     }
-
-    // CONSTITUCIONAL
 
     else{
 
@@ -398,6 +369,7 @@ function agendarTurno(){
 
 </body>
 </html>
-```
+
+
 
 
