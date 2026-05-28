@@ -1,8 +1,11 @@
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Sistema de Turnos QR</title>
 
 <style>
@@ -20,10 +23,59 @@ body{
     padding:25px;
 }
 
+.qr-box{
+    text-align:center;
+    background:white;
+    margin:20px auto;
+    padding:20px;
+    max-width:400px;
+    border-radius:15px;
+    box-shadow:0px 0px 10px rgba(0,0,0,0.1);
+}
+
+.qr-box img{
+    width:250px;
+    margin-top:15px;
+}
+
 .container{
     max-width:1400px;
     margin:auto;
     padding:20px;
+}
+
+.formulario{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0px 0px 10px rgba(0,0,0,0.1);
+    margin-bottom:30px;
+}
+
+input, select{
+    width:100%;
+    padding:15px;
+    margin-top:10px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    font-size:16px;
+    box-sizing:border-box;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    margin-top:15px;
+    border:none;
+    border-radius:10px;
+    background:#198754;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#157347;
 }
 
 .grid{
@@ -37,169 +89,174 @@ body{
     border-radius:15px;
     padding:20px;
     box-shadow:0px 0px 10px rgba(0,0,0,0.1);
-    text-align:center;
 }
 
-.card img{
-    width:180px;
-    margin:15px 0;
+.card h2{
+    text-align:center;
+    margin-top:0;
 }
 
 .contador{
-    font-size:50px;
+    text-align:center;
+    font-size:35px;
     font-weight:bold;
     color:#0d6efd;
-    margin:20px 0;
+    margin-bottom:20px;
 }
 
-button{
-    width:100%;
-    padding:15px;
-    border:none;
-    border-radius:10px;
-    background:#198754;
-    color:white;
-    font-size:18px;
-    cursor:pointer;
-}
-
-button:hover{
-    background:#157347;
-}
-
-.tabla-box{
-    margin-top:30px;
-    background:white;
-    border-radius:15px;
-    padding:20px;
-    box-shadow:0px 0px 10px rgba(0,0,0,0.1);
-}
-
-table{
-    width:100%;
-    border-collapse:collapse;
-}
-
-table th{
+.turno{
     background:#0d6efd;
     color:white;
-    padding:12px;
+    padding:10px;
+    border-radius:10px;
+    margin-bottom:10px;
 }
 
-table td{
-    padding:12px;
-    border-bottom:1px solid #ddd;
-    text-align:center;
+.turno strong{
+    display:block;
+    font-size:18px;
 }
 
 </style>
+
 </head>
 
 <body>
 
+<!-- ENCABEZADO -->
+
 <div class="header">
-    <h1>Sistema de Turnos por Código QR</h1>
-    <p>Cada área tiene su propio QR y contador</p>
+
+    <h1>Sistema de Turnos</h1>
+
+    <p>
+        Escanea el código QR y registra tu turno
+    </p>
+
 </div>
 
+<!-- CODIGO QR -->
+
+<div class="qr-box">
+
+    <h2>Escanea este Código QR</h2>
+
+    <!-- CAMBIA TUUSUARIO POR TU USUARIO REAL -->
+
+    <img
+    src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://TUUSUARIO.github.io/turnos-qr/"
+    alt="Código QR">
+
+</div>
+
+<!-- CONTENIDO -->
+
 <div class="container">
+
+    <!-- FORMULARIO -->
+
+    <div class="formulario">
+
+        <h2>Registro de Turno</h2>
+
+        <input
+        type="text"
+        id="nombre"
+        placeholder="Ingrese su nombre completo">
+
+        <select id="zona">
+
+            <option value="">
+                Seleccione el área
+            </option>
+
+            <option value="Laboral">
+                Laboral
+            </option>
+
+            <option value="Civil">
+                Civil
+            </option>
+
+            <option value="Penal">
+                Penal
+            </option>
+
+            <option value="Constitucional">
+                Constitucional / Público
+            </option>
+
+        </select>
+
+        <button onclick="agendarTurno()">
+            Agendar Turno
+        </button>
+
+    </div>
+
+    <!-- LISTAS -->
 
     <div class="grid">
 
         <!-- LABORAL -->
+
         <div class="card">
 
-            <h2>1. Laboral</h2>
+            <h2>Laboral</h2>
 
-            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=LABORAL"
-            alt="QR Laboral">
-
-            <div class="contador" id="contadorLaboral">
+            <div class="contador"
+            id="contadorLaboral">
                 LAB-0
             </div>
 
-            <button onclick="registrarTurno('Laboral')">
-                Sacar Turno
-            </button>
+            <div id="listaLaboral"></div>
 
         </div>
 
         <!-- CIVIL -->
+
         <div class="card">
 
-            <h2>2. Civil</h2>
+            <h2>Civil</h2>
 
-            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=CIVIL"
-            alt="QR Civil">
-
-            <div class="contador" id="contadorCivil">
+            <div class="contador"
+            id="contadorCivil">
                 CIV-0
             </div>
 
-            <button onclick="registrarTurno('Civil')">
-                Sacar Turno
-            </button>
+            <div id="listaCivil"></div>
 
         </div>
 
         <!-- PENAL -->
+
         <div class="card">
 
-            <h2>3. Penal</h2>
+            <h2>Penal</h2>
 
-            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=PENAL"
-            alt="QR Penal">
-
-            <div class="contador" id="contadorPenal">
+            <div class="contador"
+            id="contadorPenal">
                 PEN-0
             </div>
 
-            <button onclick="registrarTurno('Penal')">
-                Sacar Turno
-            </button>
+            <div id="listaPenal"></div>
 
         </div>
 
         <!-- CONSTITUCIONAL -->
+
         <div class="card">
 
-            <h2>4. Constitucional / Público</h2>
+            <h2>Constitucional / Público</h2>
 
-            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=CONSTITUCIONAL"
-            alt="QR Constitucional">
-
-            <div class="contador" id="contadorConstitucional">
+            <div class="contador"
+            id="contadorConstitucional">
                 CON-0
             </div>
 
-            <button onclick="registrarTurno('Constitucional')">
-                Sacar Turno
-            </button>
+            <div id="listaConstitucional"></div>
 
         </div>
-
-    </div>
-
-    <!-- TABLA -->
-    <div class="tabla-box">
-
-        <h2>Historial de Turnos</h2>
-
-        <table>
-
-            <thead>
-                <tr>
-                    <th>Turno</th>
-                    <th>Área</th>
-                    <th>Hora</th>
-                </tr>
-            </thead>
-
-            <tbody id="tablaTurnos">
-
-            </tbody>
-
-        </table>
 
     </div>
 
@@ -212,59 +269,126 @@ let civil = 0;
 let penal = 0;
 let constitucional = 0;
 
-function registrarTurno(area){
+function agendarTurno(){
+
+    let nombre =
+        document.getElementById("nombre").value;
+
+    let zona =
+        document.getElementById("zona").value;
+
+    if(nombre.trim() === ""){
+
+        alert("Ingrese el nombre");
+
+        return;
+    }
+
+    if(zona === ""){
+
+        alert("Seleccione un área");
+
+        return;
+    }
 
     let turno = "";
+    let lista = "";
 
-    if(area === "Laboral"){
+    // LABORAL
+
+    if(zona === "Laboral"){
 
         laboral++;
+
         turno = "LAB-" + laboral;
 
-        document.getElementById("contadorLaboral").innerHTML = turno;
+        document.getElementById(
+            "contadorLaboral"
+        ).innerHTML = turno;
+
+        lista = "listaLaboral";
     }
 
-    else if(area === "Civil"){
+    // CIVIL
+
+    else if(zona === "Civil"){
 
         civil++;
+
         turno = "CIV-" + civil;
 
-        document.getElementById("contadorCivil").innerHTML = turno;
+        document.getElementById(
+            "contadorCivil"
+        ).innerHTML = turno;
+
+        lista = "listaCivil";
     }
 
-    else if(area === "Penal"){
+    // PENAL
+
+    else if(zona === "Penal"){
 
         penal++;
+
         turno = "PEN-" + penal;
 
-        document.getElementById("contadorPenal").innerHTML = turno;
+        document.getElementById(
+            "contadorPenal"
+        ).innerHTML = turno;
+
+        lista = "listaPenal";
     }
+
+    // CONSTITUCIONAL
 
     else{
 
         constitucional++;
+
         turno = "CON-" + constitucional;
 
-        document.getElementById("contadorConstitucional").innerHTML = turno;
+        document.getElementById(
+            "contadorConstitucional"
+        ).innerHTML = turno;
+
+        lista = "listaConstitucional";
     }
 
-    let hora = new Date().toLocaleTimeString();
+    let hora =
+        new Date().toLocaleTimeString();
 
-    let fila = document.createElement("tr");
+    let item =
+        document.createElement("div");
 
-    fila.innerHTML = `
-        <td>${turno}</td>
-        <td>${area}</td>
-        <td>${hora}</td>
+    item.className = "turno";
+
+    item.innerHTML = `
+        <strong>${turno}</strong>
+        ${nombre}<br>
+        ${hora}
     `;
 
-    document.getElementById("tablaTurnos").appendChild(fila);
+    document
+        .getElementById(lista)
+        .appendChild(item);
 
-    alert("Su turno es: " + turno);
+    alert(
+        "Turno asignado: " + turno
+    );
+
+    document
+        .getElementById("nombre")
+        .value = "";
+
+    document
+        .getElementById("zona")
+        .value = "";
 
 }
 
 </script>
 
 </body>
-</html> 
+</html>
+```
+
